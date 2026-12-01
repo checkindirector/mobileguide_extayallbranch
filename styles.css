@@ -233,9 +233,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
   white-space: nowrap;
 }
 
-.map-jeonpo { left: 52.26%; top: 55.57%; width: 12px; height: 12px; }
-.map-busan-station { left: 49.07%; top: 66.54%; }
-.map-haeundae { left: 61.68%; top: 56.59%; }
+.map-jeonpo { left: 49.22%; top: 47.64%; width: 12px; height: 12px; }
+.map-busan-station { left: 43.61%; top: 66.93%; }
+.map-haeundae { left: 65.78%; top: 49.44%; }
 
 .map-point-reference { width: 8px; height: 8px; background: var(--muted); }
 .map-point-reference span { color: var(--muted); font-size: 12px; }
@@ -413,10 +413,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 .footer {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 14px;
+  gap: 14px;
   margin: 33px var(--gutter) 0;
   padding: 20px 0 max(24px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
@@ -424,8 +423,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 .footer .wordmark { width: 78px; }
 .footer small { color: var(--muted); font-size: 11px; }
-.footer .map-credits { flex-basis: 100%; line-height: 1.5; }
-.map-credits a { text-decoration: underline; text-underline-offset: 2px; }
 
 .booking-open { overflow: hidden; }
 
