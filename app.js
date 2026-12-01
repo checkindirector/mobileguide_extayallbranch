@@ -124,9 +124,21 @@
 
   const lead = branches.find(branch => branch.featureImage && branch.status !== "coming-soon");
   if (lead) featuredStay.append(stayCard(lead, true));
+  const cards = new Map();
   for (const branch of branches) {
-    (branch.group === "collection" ? collectionList : list).append(stayCard(branch));
+    const card = stayCard(branch);
+    (branch.group === "collection" ? collectionList : list).append(card);
+    cards.set(branch.id, card);
   }
   if (!list.children.length) list.append(make("p", "empty-message", "지점 안내를 준비하고 있습니다."));
+
+  if (cards.size) {
+    window.initExtayLocationMap?.(branches, visible => {
+      for (const [id, card] of cards) card.hidden = !visible.has(id);
+      for (const grid of [list, collectionList]) {
+        grid.closest("section").hidden = !grid.querySelector(".branch:not([hidden])");
+      }
+    });
+  }
 
 })();
