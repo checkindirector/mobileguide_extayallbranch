@@ -153,19 +153,19 @@ a, button { -webkit-tap-highlight-color: transparent; }
   color: var(--brick);
 }
 
-.seoul-map {
+.city-map {
   margin: 0 0 19px;
   padding-bottom: 10px;
   background: var(--cream);
 }
 
-.seoul-map-stage {
+.city-map-stage {
   position: relative;
   width: min(100%, 385px);
   margin-inline: auto;
 }
 
-.seoul-map-stage img { width: 100%; height: auto; }
+.city-map-stage img { width: 100%; height: auto; }
 
 .map-point {
   position: absolute;
@@ -207,7 +207,26 @@ a, button { -webkit-tap-highlight-color: transparent; }
   font-size: 11px;
 }
 
-.seoul-map figcaption {
+.map-jeonpo { left: 52.26%; top: 55.57%; width: 12px; height: 12px; }
+.map-busan-station { left: 49.07%; top: 66.54%; }
+.map-haeundae { left: 61.68%; top: 56.59%; }
+
+.map-point-reference { width: 8px; height: 8px; background: var(--muted); }
+.map-point-reference span { color: var(--muted); font-size: 12px; }
+
+.map-jeonpo span {
+  bottom: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 6px;
+  background: var(--brick);
+  color: var(--white);
+}
+
+.map-busan-station span { right: 11px; top: 50%; transform: translateY(-50%); }
+.map-haeundae span { left: 11px; top: 50%; transform: translateY(-50%); }
+
+.city-map figcaption {
   display: grid;
   gap: 4px;
   padding-inline: 9px;
@@ -218,8 +237,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
   line-height: 1.5;
 }
 
-.seoul-map figcaption small { font-size: 11px; font-weight: 500; }
-.seoul-map figcaption a { text-decoration: underline; text-underline-offset: 2px; }
+.city-map figcaption small { font-size: 11px; font-weight: 500; }
+.city-map figcaption a { text-decoration: underline; text-underline-offset: 2px; }
 
 .city-stays { margin-top: 19px; }
 .city-stays + .city-stays {

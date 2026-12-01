@@ -5,7 +5,7 @@
 ## 콘텐츠
 
 - 익스테이 섹션에는 운영 중인 8개 공간과 오픈 예정인 불광점을 표시하며, 다른 브랜드 5개 공간은 별도 컬렉션으로 구분합니다. 연남과 해방촌은 같은 줄의 왼쪽과 오른쪽에 표시합니다.
-- 첫 화면의 ‘전체 지점 보기’와 목록 위 도시 링크는 해당 섹션으로 이동합니다. 서울 카드 위에는 한강과 네 동네를 표시한 지도가 있으며, 부산은 전포 숙소를 소개합니다.
+- 첫 화면의 ‘전체 지점 보기’와 목록 위 도시 링크는 해당 섹션으로 이동합니다. 서울 지도에는 한강과 네 동네를, 부산 지도에는 전포와 길잡이 지점인 부산역·해운대를 표시합니다.
 - ‘예약하기’는 예약처 선택창을 엽니다. ‘홈페이지 바로가기’는 지점 전용 홈페이지 또는 공간로드의 해당 숙소 소개 페이지로 이동합니다.
 - 전포와 청량리는 운영 중이며, 불광은 2026년 12월 오픈 예정으로 표시합니다. 전포에는 공식 가이드의 객실 사진과 에어비앤비 링크를 사용합니다.
 - 설명은 제공된 안내와 공개 사진에서 확인할 수 있는 공간 특징을 요약했습니다. 요금, 객실 수, 운영 상태 등 미확인 정보는 추가하지 않았습니다.
@@ -17,7 +17,7 @@
 
 branches.js의 배열 순서대로 표시됩니다. id, name, region, description, image, imageAlt를 입력합니다. featureImage와 featureImageAlt는 목록 위에 소개하는 지점의 대표 사진에 사용합니다.
 
-도시별 목록과 바로가기는 region의 도시명에서 생성합니다. 서울 지도는 [2025년 4월 통계청 SGIS 기반 행정 경계](https://github.com/SHINSUNGH/admdongkor_geojson/tree/master/ver20250401)와 [OpenStreetMap의 한강 수계](https://waterwaymap.org/river/%ED%95%9C%EA%B0%95%20000285482957/)를 사용합니다. 서울 외곽선과 한강은 assets/map-seoul-neighborhoods.png에 있으며, 지도 위 글자는 styles.css에서 배치합니다.
+도시별 목록과 바로가기는 region의 도시명에서 생성합니다. 두 도시의 외곽선은 [2025년 4월 통계청 SGIS 기반 행정 경계](https://github.com/SHINSUNGH/admdongkor_geojson/tree/master/ver20250401)를, 한강은 [OpenStreetMap 수계](https://waterwaymap.org/river/%ED%95%9C%EA%B0%95%20000285482957/)를 사용합니다. 부산역과 해운대 기준점은 [부산시티투어 정류장 데이터](https://www.data.go.kr/data/15160397/fileData.do), [해운대해수욕장 위치 데이터](https://www.data.go.kr/data/15139229/standard.do)를 참고했습니다. 지도 이미지는 assets의 map-seoul-neighborhoods.png와 map-busan-neighborhoods.png에 있으며, 지명은 styles.css에서 배치합니다.
 
 예약 링크는 bookingLinks: [{provider: "booking", url: "https://..."}] 형식으로 추가합니다. provider는 booking, agoda, trip, airbnb를 지원합니다. 날짜·인원·검색 세션이 없는 해당 숙소의 상세 주소를 사용합니다. 예약 링크를 확인하지 못한 운영 지점에는 ‘예약 링크 준비 중’을 표시합니다. 홈페이지 주소는 branchUrl에 입력하며, 전용 홈페이지가 없는 지점은 sourceUrl의 해당 숙소 공식 소개 페이지로 연결합니다. 날짜별 객실 재고 및 요금은 예약 사이트에서 확인합니다.
 

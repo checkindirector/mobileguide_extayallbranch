@@ -129,7 +129,6 @@
   }
 
   const cityLinks = document.querySelector(".city-links");
-  const seoulMap = document.getElementById("seoul-map-template");
   const cityIds = new Map([["서울", "seoul"], ["부산", "busan"]]);
   const cityGrids = new Map();
   for (const branch of branches) {
@@ -148,7 +147,8 @@
       const grid = make("div", "branch-grid");
       cityGrids.set(city, grid);
       section.append(heading);
-      if (city === "서울") section.append(seoulMap.content.cloneNode(true));
+      const map = document.getElementById(`${section.id}-map-template`);
+      if (map) section.append(map.content.cloneNode(true));
       section.append(grid);
       list.append(section);
 
