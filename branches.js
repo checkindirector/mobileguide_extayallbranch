@@ -142,26 +142,37 @@ window.EXTAY_BRANCHES = [
     ]
   },
   {
-    "id": "seomyeon",
+    "id": "jeonpo",
     "visible": true,
-    "name": "익스테이 서면",
-    "englishName": "EXTAY SEOMYEON",
-    "region": "부산 · 서면",
-    "status": "coming-soon",
-    "description": "2026년 10월 오픈 예정",
-    "openingMonth": "2026-10",
-    "openingLabel": "2026년 10월"
+    "name": "익스테이 전포",
+    "region": "부산 · 전포",
+    "description": "통창 너머 전포의 풍경을 즐기는 프라이빗 스테이.",
+    "image": "assets/jeonpo.webp",
+    "imageAlt": "익스테이 전포의 거실과 다이닝",
+    "sourceUrl": "https://extayjeonpo-guide.vercel.app/",
+    "bookingLinks": [
+      {
+        "provider": "airbnb",
+        "url": "https://www.airbnb.co.kr/h/extayjeonpo"
+      }
+    ]
   },
   {
     "id": "cheongnyangni",
     "visible": true,
     "name": "익스테이 청량리",
-    "englishName": "EXTAY CHEONGNYANGNI",
     "region": "서울 · 청량리",
+    "description": "운영 중 · 홈페이지 준비 중",
+    "branchUrl": "https://extay-cheongnyangni.vercel.app/"
+  },
+  {
+    "id": "bulgwang",
+    "visible": true,
+    "name": "익스테이 불광",
+    "region": "서울 · 불광",
     "status": "coming-soon",
-    "description": "2026년 11월 오픈 예정",
-    "openingMonth": "2026-11",
-    "openingLabel": "2026년 11월"
+    "openingMonth": "2026-12",
+    "openingLabel": "2026년 12월"
   },
   {
     "id": "mellow",

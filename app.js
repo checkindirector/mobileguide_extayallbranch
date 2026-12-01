@@ -78,18 +78,35 @@
     main.append(image, caption);
     const actions = make("div", "branch-actions");
     const links = bookingLinks(b);
-    const button = make("button", "action primary", "예약하기"); button.type = "button";
-    button.setAttribute("aria-label", `${b.name} 예약하기`);
-    if (links.length) {
-      button.setAttribute("aria-haspopup", "dialog"); button.setAttribute("aria-controls", "booking-dialog");
-      const arrow = make("span", "action-arrow", "↗"); arrow.setAttribute("aria-hidden", "true"); button.append(arrow);
-      button.addEventListener("click", () => openBooking(b, links, button));
+    const branchPage = links.length === 0
+      ? link("지점 홈페이지", b.branchUrl, "action primary")
+      : null;
+    if (branchPage) {
+      branchPage.setAttribute("aria-label", `${b.name} 지점 홈페이지 (새 창)`);
+      const arrow = make("span", "action-arrow", "↗");
+      arrow.setAttribute("aria-hidden", "true");
+      branchPage.append(arrow);
+      actions.append(branchPage);
     } else {
-      button.disabled = true;
-      const note = make("p", "booking-pending", "예약 링크 준비 중"); note.id = `pending-${b.id}`;
-      button.setAttribute("aria-describedby", note.id); actions.append(note);
+      const button = make("button", "action primary", "예약하기");
+      button.type = "button";
+      button.setAttribute("aria-label", `${b.name} 예약하기`);
+      if (links.length) {
+        button.setAttribute("aria-haspopup", "dialog");
+        button.setAttribute("aria-controls", "booking-dialog");
+        const arrow = make("span", "action-arrow", "↗");
+        arrow.setAttribute("aria-hidden", "true");
+        button.append(arrow);
+        button.addEventListener("click", () => openBooking(b, links, button));
+      } else {
+        button.disabled = true;
+        const note = make("p", "booking-pending", "예약 링크 준비 중");
+        note.id = `pending-${b.id}`;
+        button.setAttribute("aria-describedby", note.id);
+        actions.append(note);
+      }
+      actions.append(button);
     }
-    actions.append(button);
     card.append(main); if (b.description) card.append(make("p", "branch-description", b.description)); card.append(actions); (b.group === "collection" ? collectionList : list).append(card);
   }
   if (!list.children.length) list.append(make("p", "empty-message", "지점 안내를 준비하고 있습니다."));
