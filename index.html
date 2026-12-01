@@ -41,15 +41,27 @@
       <div id="branch-list"></div>
       <template id="seoul-map-template">
         <figure class="city-map">
-          <div class="city-map-stage">
+          <div class="city-map-stage seoul-map-stage">
             <img src="assets/map-seoul-neighborhoods.png" width="800" height="460" loading="lazy"
                  alt="서울 동네 지도. 북서쪽에 불광, 서쪽에 연남, 도심에 종로·동대문, 도심 남쪽에 해방촌, 동북쪽에 청량리가 있습니다.">
             <div aria-hidden="true">
-              <span class="map-point map-bulgwang"><span>불광</span></span>
-              <span class="map-point map-yeonnam"><span>연남</span></span>
-              <span class="map-point map-haebangchon"><span>해방촌</span></span>
-              <span class="map-point map-downtown"><span>종로·동대문</span></span>
-              <span class="map-point map-cheongnyangni"><span>청량리</span></span>
+              <svg class="seoul-map-leaders" viewBox="0 0 400 230" focusable="false">
+                <path d="M180.5 90.9H143L119 71H65"/>
+                <path d="M172.7 128H65"/>
+                <path d="M212.4 125.5V32"/>
+                <path d="M233.1 113.2H263L292 85H319"/>
+                <path d="M206.2 143.8H244L272 167H319"/>
+                <circle cx="180.5" cy="90.9" r="5.7"/>
+                <circle cx="172.7" cy="128" r="5.7"/>
+                <circle cx="212.4" cy="125.5" r="5.7"/>
+                <circle cx="233.1" cy="113.2" r="5.7"/>
+                <circle cx="206.2" cy="143.8" r="5.7"/>
+              </svg>
+              <span class="seoul-map-label label-left label-bulgwang">불광</span>
+              <span class="seoul-map-label label-left label-yeonnam">연남</span>
+              <span class="seoul-map-label label-downtown">종로·동대문</span>
+              <span class="seoul-map-label label-right label-cheongnyangni">청량리</span>
+              <span class="seoul-map-label label-right label-haebangchon">해방촌</span>
             </div>
           </div>
           <figcaption>

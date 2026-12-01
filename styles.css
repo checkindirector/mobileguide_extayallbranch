@@ -167,6 +167,54 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 .city-map-stage img { width: 100%; height: auto; }
 
+.seoul-map-stage { aspect-ratio: 400 / 230; }
+
+.seoul-map-stage img {
+  position: absolute;
+  top: 10.87%;
+  left: 6%;
+  width: 88%;
+}
+
+.seoul-map-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.seoul-map-leaders path {
+  fill: none;
+  stroke: #a78b7c;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.seoul-map-leaders circle {
+  fill: var(--brick);
+  stroke: var(--white);
+  stroke-width: 1;
+}
+
+.seoul-map-label {
+  position: absolute;
+  transform: translateY(-50%);
+  color: var(--brick);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.seoul-map-label.label-left { right: 85%; }
+.seoul-map-label.label-right { left: 81%; }
+.label-bulgwang { top: 30.87%; }
+.label-yeonnam { top: 55.65%; }
+.label-cheongnyangni { top: 36.96%; }
+.label-haebangchon { top: 72.61%; }
+.label-downtown { top: 6.52%; left: 53.1%; transform: translate(-50%, -50%); }
+
 .map-point {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -188,18 +236,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   line-height: 1.2;
   white-space: nowrap;
 }
-
-.map-bulgwang { left: 44.47%; top: 32.56%; }
-.map-yeonnam { left: 42.25%; top: 50.88%; }
-.map-haebangchon { left: 51.76%; top: 58.68%; }
-.map-downtown { left: 53.52%; top: 49.64%; }
-.map-cheongnyangni { left: 59.4%; top: 43.58%; }
-
-.map-bulgwang span { bottom: 16px; left: 50%; transform: translateX(-50%); }
-.map-yeonnam span { right: 12px; top: 50%; transform: translateY(-50%); }
-.map-haebangchon span { top: 11px; left: 50%; transform: translateX(-50%); }
-.map-downtown span { bottom: 17px; left: 50%; transform: translateX(-76%); }
-.map-cheongnyangni span { left: 12px; top: 50%; transform: translateY(-50%); }
 
 .map-jeonpo { left: 52.26%; top: 55.57%; width: 12px; height: 12px; }
 .map-busan-station { left: 49.07%; top: 66.54%; }
