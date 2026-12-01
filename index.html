@@ -2,6 +2,25 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#FFFFFF">
+<script>
+  (() => {
+    if (performance.getEntriesByType("navigation")[0]?.type === "back_forward") return;
+
+    const previousRestoration = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    if (location.hash) {
+      const landingUrl = new URL(location.href);
+      landingUrl.hash = "";
+      history.replaceState(history.state, "", landingUrl);
+    }
+    window.addEventListener("pageshow", () => {
+      requestAnimationFrame(() => {
+        if (!location.hash) window.scrollTo(0, 0);
+        history.scrollRestoration = previousRestoration;
+      });
+    }, {once: true});
+  })();
+</script>
 <title>EXTAY 익스테이 | 모든 지점을 한눈에</title>
 <meta name="description" content="익스테이 숙소 사진과 예약 링크, 새 지점 오픈 소식을 한곳에서 만나보세요.">
 <link rel="canonical" href="https://extayallbranch-guide.vercel.app/">

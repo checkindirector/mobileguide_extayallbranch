@@ -167,12 +167,4 @@
     document.getElementById("busan-title").textContent = "부산 전포";
   }
 
-  const initialHash = window.location.hash;
-  const destination = initialHash && document.getElementById(initialHash.slice(1));
-  if (destination && (list.contains(destination) || destination === collectionList.parentElement)) {
-    window.addEventListener("load", () => {
-      if (window.location.hash === initialHash) destination.scrollIntoView();
-    }, {once: true});
-  }
-
 })();
