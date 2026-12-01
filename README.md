@@ -20,6 +20,8 @@ branches.js의 배열 순서대로 표시됩니다. id, name, region, descriptio
 
 도시별 목록과 바로가기는 region의 도시명에서 생성합니다. 두 도시의 외곽선은 [2025년 4월 통계청 SGIS 기반 행정 경계](https://github.com/SHINSUNGH/admdongkor_geojson/tree/master/ver20250401)를, 한강은 [OpenStreetMap 수계](https://waterwaymap.org/river/%ED%95%9C%EA%B0%95%20000285482957/)를 사용합니다. 부산역과 해운대 기준점은 [부산시티투어 정류장 데이터](https://www.data.go.kr/data/15160397/fileData.do), [해운대해수욕장 위치 데이터](https://www.data.go.kr/data/15139229/standard.do)를 참고했습니다. 지도 이미지는 assets의 map-seoul-neighborhoods.png와 map-busan-neighborhoods.png에 있습니다. 서울 지도 위 점과 연결선은 index.html, 지명 위치는 styles.css에 정의되어 있습니다.
 
+구·군 경계는 같은 통계청 SGIS 자료의 시군구 코드로 합쳐 만든 투명 PNG(map-seoul-districts.png와 map-busan-districts.png)를 기존 지도에 겹쳐 표시합니다.
+
 예약 링크는 bookingLinks: [{provider: "booking", url: "https://..."}] 형식으로 추가합니다. provider는 booking, agoda, trip, airbnb를 지원합니다. 날짜·인원·검색 세션이 없는 해당 숙소의 상세 주소를 사용합니다. 예약 링크를 확인하지 못한 운영 지점에는 ‘예약 링크 준비 중’을 표시합니다. 홈페이지 주소는 branchUrl에 입력하며, 전용 홈페이지가 없는 지점은 sourceUrl의 해당 숙소 공식 소개 페이지로 연결합니다. 날짜별 객실 재고 및 요금은 예약 사이트에서 확인합니다.
 
 ## 예약 링크 확인 기록 (2026-12-01)

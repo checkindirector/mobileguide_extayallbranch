@@ -163,6 +163,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 .city-map-stage img { width: 100%; height: auto; }
 
+.map-districts { pointer-events: none; }
+.city-map-stage:not(.seoul-map-stage) .map-districts { position: absolute; inset: 0; }
+
 .seoul-map-stage { aspect-ratio: 400 / 230; }
 
 .seoul-map-stage img {
