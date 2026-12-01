@@ -7,10 +7,13 @@ window.EXTAY_BRANCHES = [
     "englishName": "EXTAY DONGDAEMUN",
     "region": "서울 · 동대문",
     "monogram": "DD",
-    "image": "assets/dongdaemun.jpg",
-    "imageAlt": "익스테이 동대문의 공용 공간",
+    "image": "assets/dongdaemun-room.webp",
+    "imageAlt": "익스테이 동대문의 객실",
+    "featureImage": "assets/dongdaemun.jpg",
+    "featureImageAlt": "익스테이 동대문의 공용 공간",
     "description": "따뜻한 우드톤, 여행이 만나는 곳.",
     "sourceUrl": "https://spaceroad.co.kr/project/?idx=1",
+    "branchUrl": "https://extaydongdaemun-guide.vercel.app/",
     "bookingLinks": [
       {
         "provider": "booking",
@@ -62,6 +65,7 @@ window.EXTAY_BRANCHES = [
     "imageAlt": "어나더하우스의 입구와 복도",
     "description": "은은한 조명이 반기는 아늑한 공간.",
     "sourceUrl": "https://spaceroad.co.kr/project/?idx=76",
+    "branchUrl": "https://anotherhouse-guide.vercel.app/",
     "bookingLinks": [
       {
         "provider": "booking",
@@ -84,6 +88,7 @@ window.EXTAY_BRANCHES = [
     "imageAlt": "익스테이 맨션 충무로의 라운지와 계단",
     "description": "라운지와 계단이 이어지는 공간.",
     "sourceUrl": "https://spaceroad.co.kr/project/?idx=4",
+    "branchUrl": "https://extaychungmuro-guide.vercel.app/",
     "bookingLinks": [
       {
         "provider": "booking",
@@ -134,6 +139,7 @@ window.EXTAY_BRANCHES = [
     "address": "서울시 용산구 신흥로 59, 2층",
     "image": "assets/haebangchon-lounge.webp",
     "imageAlt": "익스테이 맨션 해방촌의 실내",
+    "branchUrl": "https://extay-release.vercel.app/guide-extay",
     "bookingLinks": [
       {
         "provider": "airbnb",
@@ -149,7 +155,7 @@ window.EXTAY_BRANCHES = [
     "description": "통창 너머 전포의 풍경을 즐기는 프라이빗 스테이.",
     "image": "assets/jeonpo.webp",
     "imageAlt": "익스테이 전포의 거실과 다이닝",
-    "sourceUrl": "https://extayjeonpo-guide.vercel.app/",
+    "branchUrl": "https://extayjeonpo-guide.vercel.app/",
     "bookingLinks": [
       {
         "provider": "airbnb",
@@ -172,7 +178,8 @@ window.EXTAY_BRANCHES = [
     "region": "서울 · 불광",
     "status": "coming-soon",
     "openingMonth": "2026-12",
-    "openingLabel": "2026년 12월"
+    "openingLabel": "2026년 12월",
+    "branchUrl": "https://extaybulgwang-guide.vercel.app/"
   },
   {
     "id": "mellow",
@@ -238,6 +245,7 @@ window.EXTAY_BRANCHES = [
     "imageAlt": "우드 마감과 노란 주방이 있는 스테이네모 을지로",
     "group": "collection",
     "sourceUrl": "https://spaceroad.co.kr/project/?idx=72",
+    "branchUrl": "https://staynemo-guide.vercel.app/",
     "bookingLinks": [
       {
         "provider": "booking",

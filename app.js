@@ -2,8 +2,8 @@
 (() => {
   const list = document.getElementById("branch-list");
   const collectionList = document.getElementById("collection-list");
+  const featuredStay = document.getElementById("featured-stay");
   const branches = (window.EXTAY_BRANCHES || []).filter(branch => branch.visible !== false);
-  const compactStays = new Set(["chungmuro", "jeonpo", "cheongnyangni"]);
   const providers = {
     booking: {name: "부킹닷컴", english: "Booking.com", mark: "B.", domain: "booking.com"},
     agoda: {name: "아고다", english: "Agoda", mark: "a", domain: "agoda.com"},
@@ -57,74 +57,75 @@
     const bounds = dialog.getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   });
-  for (const b of branches) {
-    if (b.status === "coming-soon") {
-      const card = make("article", "branch branch-upcoming");
-      card.id = `stay-${b.id}`;
-      const caption = make("div", "branch-caption");
-      caption.append(make("p", "opening-note", "오픈 예정"), make("h3", "", b.name), make("p", "branch-region", b.region));
-      const month = make("time", "opening-date", b.openingLabel);
-      month.dateTime = b.openingMonth;
-      card.append(caption, month);
-      list.append(card);
-      continue;
-    }
-    const featured = b.id === "dongdaemun";
+  function addActionArrow(action) {
+    const arrow = make("span", "action-arrow", "↗");
+    arrow.setAttribute("aria-hidden", "true");
+    action.append(arrow);
+  }
+
+  function stayCard(b, featured = false) {
+    const upcoming = b.status === "coming-soon";
     const card = make("article", "branch");
-    card.id = `stay-${b.id}`;
+    card.id = featured ? `featured-${b.id}` : `stay-${b.id}`;
     if (featured) card.classList.add("branch-feature");
-    if (compactStays.has(b.id)) card.classList.add("branch-compact");
+    if (upcoming) card.classList.add("branch-upcoming");
 
     const main = make("div", "branch-main");
+    const imagePath = featured ? b.featureImage : b.image;
     let image;
-    if (b.image) {
+    if (imagePath) {
       image = make("img", "branch-image");
-      image.alt = b.imageAlt || b.name;
+      image.alt = (featured ? b.featureImageAlt : b.imageAlt) || b.name;
       image.loading = featured ? "eager" : "lazy";
       if (featured) image.fetchPriority = "high";
       image.decoding = "async";
-      image.src = b.image;
+      image.src = imagePath;
     } else {
       image = make("span", "branch-image monogram", b.monogram || "EXTAY");
       image.setAttribute("aria-hidden", "true");
     }
     const caption = make("div", "branch-caption");
-    caption.append(make("span", "branch-region", b.region), make("h3", "", b.name));
-    if (b.description) caption.append(make("p", "branch-description", b.description));
+    caption.append(make("span", "branch-region", b.region), make(featured ? "h2" : "h3", "", b.name));
+    if (upcoming) {
+      const opening = make("p", "opening-date");
+      const month = make("time", "", b.openingLabel);
+      month.dateTime = b.openingMonth;
+      opening.append(month, " 오픈 예정");
+      caption.append(opening);
+    } else if (b.description && !featured) {
+      caption.append(make("p", "branch-description", b.description));
+    }
     main.append(image, caption);
+
     const actions = make("div", "branch-actions");
-    const links = bookingLinks(b);
-    const branchPage = links.length === 0
-      ? link("지점 홈페이지", b.branchUrl, "action primary")
-      : null;
+    const links = upcoming ? [] : bookingLinks(b);
+    const bookingLabel = links.length || upcoming ? "예약하기" : "예약 링크 준비 중";
+    const button = make("button", "action primary", bookingLabel);
+    button.type = "button";
+    button.disabled = !links.length;
+    button.setAttribute("aria-label", `${b.name} ${bookingLabel}`);
+    if (links.length) {
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-controls", "booking-dialog");
+      addActionArrow(button);
+      button.addEventListener("click", () => openBooking(b, links, button));
+    }
+    actions.append(button);
+
+    const branchPage = link("홈페이지 바로가기", b.branchUrl || b.sourceUrl, "action secondary");
     if (branchPage) {
-      branchPage.setAttribute("aria-label", `${b.name} 지점 홈페이지 (새 창)`);
-      const arrow = make("span", "action-arrow", "↗");
-      arrow.setAttribute("aria-hidden", "true");
-      branchPage.append(arrow);
+      branchPage.setAttribute("aria-label", `${b.name} 홈페이지 바로가기 (새 창)`);
+      addActionArrow(branchPage);
       actions.append(branchPage);
-    } else {
-      const button = make("button", "action primary", "예약하기");
-      button.type = "button";
-      button.setAttribute("aria-label", `${b.name} 예약하기`);
-      if (links.length) {
-        button.setAttribute("aria-haspopup", "dialog");
-        button.setAttribute("aria-controls", "booking-dialog");
-        const arrow = make("span", "action-arrow", "↗");
-        arrow.setAttribute("aria-hidden", "true");
-        button.append(arrow);
-        button.addEventListener("click", () => openBooking(b, links, button));
-      } else {
-        button.disabled = true;
-        const note = make("p", "booking-pending", "예약 링크 준비 중");
-        note.id = `pending-${b.id}`;
-        button.setAttribute("aria-describedby", note.id);
-        actions.append(note);
-      }
-      actions.append(button);
     }
     card.append(main, actions);
-    (b.group === "collection" ? collectionList : list).append(card);
+    return card;
+  }
+
+  const lead = branches.find(branch => branch.featureImage && branch.status !== "coming-soon");
+  if (lead) featuredStay.append(stayCard(lead, true));
+  for (const branch of branches) {
+    (branch.group === "collection" ? collectionList : list).append(stayCard(branch));
   }
   if (!list.children.length) list.append(make("p", "empty-message", "지점 안내를 준비하고 있습니다."));
 
