@@ -253,8 +253,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .map-haeundae span { left: 11px; top: 50%; transform: translateY(-50%); }
 
 .city-map figcaption {
-  display: grid;
-  gap: 4px;
   padding-inline: 9px;
   text-align: center;
   color: var(--muted);
@@ -262,9 +260,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   font-weight: 600;
   line-height: 1.5;
 }
-
-.city-map figcaption small { font-size: 11px; font-weight: 500; }
-.city-map figcaption a { text-decoration: underline; text-underline-offset: 2px; }
 
 .city-stays { margin-top: 19px; }
 .city-stays + .city-stays {
@@ -418,9 +413,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 .footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 8px 14px;
   margin: 33px var(--gutter) 0;
   padding: 20px 0 max(24px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
@@ -428,6 +424,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 .footer .wordmark { width: 78px; }
 .footer small { color: var(--muted); font-size: 11px; }
+.footer .map-credits { flex-basis: 100%; line-height: 1.5; }
+.map-credits a { text-decoration: underline; text-underline-offset: 2px; }
 
 .booking-open { overflow: hidden; }
 
