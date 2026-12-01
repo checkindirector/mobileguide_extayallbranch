@@ -30,31 +30,6 @@ window.EXTAY_BRANCHES = [
     ]
   },
   {
-    "id": "jongno",
-    "visible": true,
-    "name": "더 익스테이 라운지 종로",
-    "region": "서울 · 종로",
-    "description": "도시 풍경을 품은 오렌지빛 라운지.",
-    "image": "assets/jongno.webp",
-    "imageAlt": "큰 창과 오렌지색 좌석이 있는 더 익스테이 라운지 종로",
-    "group": "extay",
-    "sourceUrl": "https://spaceroad.co.kr/project/?idx=61",
-    "bookingLinks": [
-      {
-        "provider": "booking",
-        "url": "https://www.booking.com/hotel/kr/the-extay-lounge.ko.html"
-      },
-      {
-        "provider": "agoda",
-        "url": "https://www.agoda.com/the-extay-lounge-jongno/hotel/seoul-kr.html"
-      },
-      {
-        "provider": "trip",
-        "url": "https://kr.trip.com/hotels/seoul-hotel-detail-131822395/the-extay-lounge/"
-      }
-    ]
-  },
-  {
     "id": "anotherhouse",
     "visible": true,
     "name": "익스테이 어나더하우스",
@@ -103,6 +78,14 @@ window.EXTAY_BRANCHES = [
         "url": "https://www.trip.com/hotels/jung-gu-hotel-detail-131990727/extay-chungmuro/"
       }
     ]
+  },
+  {
+    "id": "cheongnyangni",
+    "visible": true,
+    "name": "익스테이 청량리",
+    "region": "서울 · 청량리",
+    "description": "운영 중 · 홈페이지 준비 중",
+    "branchUrl": "https://extay-cheongnyangni.vercel.app/"
   },
   {
     "id": "yeonnam",
@@ -162,14 +145,6 @@ window.EXTAY_BRANCHES = [
         "url": "https://www.airbnb.co.kr/h/extayjeonpo"
       }
     ]
-  },
-  {
-    "id": "cheongnyangni",
-    "visible": true,
-    "name": "익스테이 청량리",
-    "region": "서울 · 청량리",
-    "description": "운영 중 · 홈페이지 준비 중",
-    "branchUrl": "https://extay-cheongnyangni.vercel.app/"
   },
   {
     "id": "bulgwang",
