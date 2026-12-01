@@ -124,23 +124,15 @@ a, button { -webkit-tap-highlight-color: transparent; }
   font-weight: 700;
 }
 
-.location-tools {
+.city-links {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
   gap: 7px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
 }
 
-.city-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.city-link, .location-toggle {
+.city-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -156,72 +148,78 @@ a, button { -webkit-tap-highlight-color: transparent; }
   cursor: pointer;
 }
 
-.city-link:hover, .location-toggle[aria-expanded="true"] {
+.city-link:hover {
   background: var(--brick-tint);
   color: var(--brick);
 }
 
-.location-toggle { color: var(--brick); }
-
-.location-toggle::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
-}
-
-.location-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
-
-.location-map {
-  margin: 14px 0 0;
-  padding: 6px 12px 9px;
+.seoul-map {
+  margin: 0 0 19px;
+  padding-bottom: 10px;
   background: var(--cream);
 }
 
-.map-stage {
+.seoul-map-stage {
   position: relative;
-  width: min(100%, 350px);
+  width: min(100%, 385px);
   margin-inline: auto;
 }
 
-.map-stage img { width: 100%; height: auto; }
+.seoul-map-stage img { width: 100%; height: auto; }
 
-.map-city {
+.map-point {
   position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 44px;
-  padding: 0 8px;
-  transform: translate(-13px, -50%);
-  color: var(--brick);
-  font-size: 14px;
-  font-weight: 800;
-}
-
-.map-city::before {
-  content: "";
+  transform: translate(-50%, -50%);
   width: 10px;
   height: 10px;
   border: 1px solid var(--white);
   border-radius: 50%;
-  background: currentColor;
+  background: var(--brick);
 }
 
-.map-city:hover { text-decoration: underline; text-underline-offset: 3px; }
-.map-seoul { left: 41.09%; top: 23.69%; }
-.map-busan { left: 55.95%; top: 61.73%; }
+.map-point span, .map-river {
+  position: absolute;
+  border-radius: 2px;
+  padding: 2px 4px;
+  background: var(--cream);
+  color: var(--brick);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
+}
 
-.location-map figcaption {
-  text-align: right;
-  color: var(--muted);
+.map-yeonnam { left: 42.25%; top: 50.88%; }
+.map-haebangchon { left: 51.76%; top: 58.68%; }
+.map-downtown { left: 53.52%; top: 49.64%; }
+.map-cheongnyangni { left: 59.4%; top: 43.58%; }
+
+.map-yeonnam span { right: 12px; top: 50%; transform: translateY(-50%); }
+.map-haebangchon span { top: 11px; left: 50%; transform: translateX(-50%); }
+.map-downtown span { bottom: 17px; left: 50%; transform: translateX(-76%); }
+.map-cheongnyangni span { left: 12px; top: 50%; transform: translateY(-50%); }
+
+.map-river {
+  left: 68.5%;
+  top: 66%;
+  transform: translateX(-50%);
+  color: #435e60;
   font-size: 11px;
+}
+
+.seoul-map figcaption {
+  display: grid;
+  gap: 4px;
+  padding-inline: 9px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.5;
 }
 
-.location-map figcaption a { text-decoration: underline; text-underline-offset: 2px; }
+.seoul-map figcaption small { font-size: 11px; font-weight: 500; }
+.seoul-map figcaption a { text-decoration: underline; text-underline-offset: 2px; }
 
 .city-stays { margin-top: 19px; }
 .city-stays + .city-stays {

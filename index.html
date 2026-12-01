@@ -37,19 +37,27 @@
     </figure>
     <section class="stays" id="stays" aria-labelledby="stays-title" tabindex="-1">
       <h2 class="section-title" id="stays-title">익스테이 지점</h2>
-      <div class="location-tools" hidden>
-        <nav class="city-links" aria-label="지역별 익스테이 지점"></nav>
-        <button type="button" class="location-toggle" aria-expanded="false" aria-controls="location-map">위치 보기</button>
-      </div>
-      <figure class="location-map" id="location-map" hidden>
-        <div class="map-stage">
-          <img src="assets/map-korea.png" alt="" width="640" height="360" loading="lazy">
-          <a class="map-city map-seoul" href="#seoul">서울</a>
-          <a class="map-city map-busan" href="#busan">부산</a>
-        </div>
-        <figcaption><a href="https://github.com/SHINSUNGH/admdongkor_geojson/tree/master/ver20250401" target="_blank" rel="noopener noreferrer">통계청 SGIS 행정 경계 기반</a></figcaption>
-      </figure>
+      <nav class="city-links" aria-label="지역별 익스테이 지점" hidden></nav>
       <div id="branch-list"></div>
+      <template id="seoul-map-template">
+        <figure class="seoul-map">
+          <div class="seoul-map-stage">
+            <img src="assets/map-seoul-neighborhoods.png" width="800" height="460" loading="lazy"
+                 alt="서울 동네 지도. 서쪽에 연남, 도심에 종로·동대문, 도심 남쪽에 해방촌, 동북쪽에 청량리가 있습니다.">
+            <div aria-hidden="true">
+              <span class="map-point map-yeonnam"><span>연남</span></span>
+              <span class="map-point map-haebangchon"><span>해방촌</span></span>
+              <span class="map-point map-downtown"><span>종로·동대문</span></span>
+              <span class="map-point map-cheongnyangni"><span>청량리</span></span>
+              <span class="map-river">한강</span>
+            </div>
+          </div>
+          <figcaption>
+            <span>연남의 골목, 해방촌의 언덕, 서울의 도심.</span>
+            <small><a href="https://github.com/SHINSUNGH/admdongkor_geojson/tree/master/ver20250401" target="_blank" rel="noopener noreferrer">통계청 SGIS</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap 기여자</a></small>
+          </figcaption>
+        </figure>
+      </template>
       <noscript>
         <p class="empty-message">숙소별 예약처를 선택하려면 JavaScript를 켜주세요.<br>
           <a href="https://www.agoda.com/ko-kr/a-extay-30-4-2-ddp/hotel/seoul-kr.html">동대문 예약하기 ↗</a><br>

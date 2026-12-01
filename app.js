@@ -129,8 +129,7 @@
   }
 
   const cityLinks = document.querySelector(".city-links");
-  const map = document.getElementById("location-map");
-  const mapToggle = document.querySelector(".location-toggle");
+  const seoulMap = document.getElementById("seoul-map-template");
   const cityIds = new Map([["서울", "seoul"], ["부산", "busan"]]);
   const cityGrids = new Map();
   for (const branch of branches) {
@@ -148,7 +147,9 @@
       section.setAttribute("aria-labelledby", heading.id);
       const grid = make("div", "branch-grid");
       cityGrids.set(city, grid);
-      section.append(heading, grid);
+      section.append(heading);
+      if (city === "서울") section.append(seoulMap.content.cloneNode(true));
+      section.append(grid);
       list.append(section);
 
       const cityLink = make("a", "city-link", city);
@@ -159,14 +160,10 @@
   }
   if (!list.children.length) list.append(make("p", "empty-message", "지점 안내를 준비하고 있습니다."));
 
-  cityLinks.closest(".location-tools").hidden = !cityGrids.size;
-  for (const pin of map.querySelectorAll(".map-city")) {
-    pin.hidden = !cityGrids.has(pin.textContent);
+  cityLinks.hidden = !cityGrids.size;
+  const busan = cityGrids.get("부산");
+  if (busan?.children.length === 1 && busan.firstElementChild.id === "stay-jeonpo") {
+    document.getElementById("busan-title").textContent = "부산 전포";
   }
-  mapToggle.hidden = !map.querySelector(".map-city:not([hidden])");
-  mapToggle.addEventListener("click", () => {
-    map.hidden = !map.hidden;
-    mapToggle.setAttribute("aria-expanded", String(!map.hidden));
-  });
 
 })();
