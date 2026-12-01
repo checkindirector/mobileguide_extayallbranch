@@ -3,6 +3,7 @@
   const list = document.getElementById("branch-list");
   const collectionList = document.getElementById("collection-list");
   const branches = (window.EXTAY_BRANCHES || []).filter(branch => branch.visible !== false);
+  const compactStays = new Set(["chungmuro", "jeonpo", "cheongnyangni"]);
   const providers = {
     booking: {name: "부킹닷컴", english: "Booking.com", mark: "B.", domain: "booking.com"},
     agoda: {name: "아고다", english: "Agoda", mark: "a", domain: "agoda.com"},
@@ -58,23 +59,38 @@
   });
   for (const b of branches) {
     if (b.status === "coming-soon") {
-      const card = make("article", "branch branch-upcoming"); card.id = `stay-${b.id}`;
-      const cover = make("div", "upcoming-cover");
-      cover.append(make("span", "upcoming-eyebrow", "EXTAY"), make("span", "upcoming-label", "COMING SOON"));
+      const card = make("article", "branch branch-upcoming");
+      card.id = `stay-${b.id}`;
       const caption = make("div", "branch-caption");
-      caption.append(make("span", "branch-region", b.region), make("h3", "", b.name));
-      const date = make("p", "opening-date");
-      const month = make("time", "", b.openingLabel); month.dateTime = b.openingMonth;
-      date.append(month, make("span", "opening-note", "오픈 예정"));
-      card.append(cover, caption, date); list.append(card); continue;
+      caption.append(make("p", "opening-note", "오픈 예정"), make("h3", "", b.name), make("p", "branch-region", b.region));
+      const month = make("time", "opening-date", b.openingLabel);
+      month.dateTime = b.openingMonth;
+      card.append(caption, month);
+      list.append(card);
+      continue;
     }
-    const card = make("article", "branch"); card.id = `stay-${b.id}`;
+    const featured = b.id === "dongdaemun";
+    const card = make("article", "branch");
+    card.id = `stay-${b.id}`;
+    if (featured) card.classList.add("branch-feature");
+    if (compactStays.has(b.id)) card.classList.add("branch-compact");
+
     const main = make("div", "branch-main");
     let image;
-    if (b.image) { image = make("img", "branch-image"); image.src = b.image; image.alt = b.imageAlt || b.name; image.width = 400; image.height = 400; image.loading = b.group !== "collection" && list.children.length < 2 ? "eager" : "lazy"; image.decoding = "async"; }
-    else { image = make("span", "branch-image monogram", b.monogram || "EXTAY"); image.setAttribute("aria-hidden", "true"); }
+    if (b.image) {
+      image = make("img", "branch-image");
+      image.alt = b.imageAlt || b.name;
+      image.loading = featured ? "eager" : "lazy";
+      if (featured) image.fetchPriority = "high";
+      image.decoding = "async";
+      image.src = b.image;
+    } else {
+      image = make("span", "branch-image monogram", b.monogram || "EXTAY");
+      image.setAttribute("aria-hidden", "true");
+    }
     const caption = make("div", "branch-caption");
     caption.append(make("span", "branch-region", b.region), make("h3", "", b.name));
+    if (b.description) caption.append(make("p", "branch-description", b.description));
     main.append(image, caption);
     const actions = make("div", "branch-actions");
     const links = bookingLinks(b);
@@ -107,7 +123,8 @@
       }
       actions.append(button);
     }
-    card.append(main); if (b.description) card.append(make("p", "branch-description", b.description)); card.append(actions); (b.group === "collection" ? collectionList : list).append(card);
+    card.append(main, actions);
+    (b.group === "collection" ? collectionList : list).append(card);
   }
   if (!list.children.length) list.append(make("p", "empty-message", "지점 안내를 준비하고 있습니다."));
 
