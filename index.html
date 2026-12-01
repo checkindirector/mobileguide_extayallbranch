@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="익스테이 · 모든 지점을 한눈에"><meta name="twitter:description" content="익스테이 지점별 공간과 예약을 한곳에서."><meta name="twitter:image" content="https://extayallbranch-guide.vercel.app/assets/extay-share-magazine.png"><meta name="twitter:image:alt" content="EXTAY 로고와 익스테이 지점 안내">
 <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/dongdaemun.jpg" as="image" fetchpriority="high">
-<link rel="icon" href="assets/favicon.png" type="image/png"><link rel="stylesheet" href="styles.css"><script src="branches.js" defer></script><script src="location-map.js" defer></script><script src="app.js" defer></script>
+<link rel="icon" href="assets/favicon.png" type="image/png"><link rel="stylesheet" href="styles.css"><script src="branches.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#stays">지점 목록으로 건너뛰기</a>
@@ -25,47 +25,44 @@
   </header>
   <main>
     <section class="profile" aria-labelledby="page-title">
-      <p class="profile-label">익스테이 · 지점 안내</p>
-      <h1 id="page-title">다음 여행,<br>어디에 머물까요?</h1>
+      <h1 id="page-title">익스테이 지점 안내</h1>
       <p class="profile-description">서울의 골목부터 부산 전포까지.</p>
     </section>
-    <div class="featured" id="featured-stay"></div>
-    <section class="locations" aria-labelledby="locations-title" hidden>
-      <h2 id="locations-title">지도로 보는 익스테이</h2>
-      <div class="location-cities" role="group" aria-label="숙소를 볼 도시 선택">
-        <button type="button" data-city="서울" aria-pressed="true" aria-controls="stays">서울 <span></span></button>
-        <button type="button" data-city="부산" aria-pressed="false" aria-controls="stays">부산 <span></span></button>
+    <figure class="featured" id="featured-stay" hidden>
+      <img class="featured-image" alt="" fetchpriority="high">
+      <figcaption class="featured-caption">
+        <span class="featured-name"></span>
+        <a class="action primary featured-action" href="#stays">전체 지점 보기 <span aria-hidden="true">↓</span></a>
+      </figcaption>
+    </figure>
+    <section class="stays" id="stays" aria-labelledby="stays-title" tabindex="-1">
+      <h2 class="section-title" id="stays-title">익스테이 지점</h2>
+      <div class="location-tools" hidden>
+        <nav class="city-links" aria-label="지역별 익스테이 지점"></nav>
+        <button type="button" class="location-toggle" aria-expanded="false" aria-controls="location-map">위치 보기</button>
       </div>
-      <figure class="location-map">
-        <div class="location-stage">
-          <img class="location-outline" alt="" width="480" height="316" loading="lazy">
-          <div class="location-pins" role="group" aria-label="지도에서 동네 선택"></div>
+      <figure class="location-map" id="location-map" hidden>
+        <div class="map-stage">
+          <img src="assets/map-korea.png" alt="" width="640" height="360" loading="lazy">
+          <a class="map-city map-seoul" href="#seoul">서울</a>
+          <a class="map-city map-busan" href="#busan">부산</a>
         </div>
-        <figcaption>동네 기준 위치 · <a href="https://github.com/SHINSUNGH/admdongkor_geojson/tree/master/ver20250401" target="_blank" rel="noopener noreferrer">통계청 SGIS 행정동 경계 기반</a></figcaption>
+        <figcaption><a href="https://github.com/SHINSUNGH/admdongkor_geojson/tree/master/ver20250401" target="_blank" rel="noopener noreferrer">통계청 SGIS 행정 경계 기반</a></figcaption>
       </figure>
-      <div class="location-results">
-        <p aria-live="polite" aria-atomic="true"></p>
-        <button class="location-reset" type="button" aria-controls="stays" hidden>도시 전체 보기</button>
-      </div>
+      <div id="branch-list"></div>
+      <noscript>
+        <p class="empty-message">숙소별 예약처를 선택하려면 JavaScript를 켜주세요.<br>
+          <a href="https://www.agoda.com/ko-kr/a-extay-30-4-2-ddp/hotel/seoul-kr.html">동대문 예약하기 ↗</a><br>
+          <a href="https://www.agoda.com/ko-kr/extay-chungmuro/hotel/seoul-kr.html">충무로 예약하기 ↗</a><br>
+          <a href="https://www.airbnb.co.kr/h/extayjeonpo">전포 예약하기 ↗</a>
+        </p>
+      </noscript>
     </section>
-    <div id="stays" tabindex="-1">
-      <section class="stays" aria-labelledby="stays-title">
-        <h2 class="section-title" id="stays-title">익스테이 지점</h2>
-        <div id="branch-list" class="branch-grid"></div>
-        <noscript>
-          <p class="empty-message">숙소별 예약처를 선택하려면 JavaScript를 켜주세요.<br>
-            <a href="https://www.agoda.com/ko-kr/a-extay-30-4-2-ddp/hotel/seoul-kr.html">동대문 예약하기 ↗</a><br>
-            <a href="https://www.agoda.com/ko-kr/extay-chungmuro/hotel/seoul-kr.html">충무로 예약하기 ↗</a><br>
-            <a href="https://www.airbnb.co.kr/h/extayjeonpo">전포 예약하기 ↗</a>
-          </p>
-        </noscript>
-      </section>
-      <section class="collection" id="collection" aria-labelledby="collection-title">
-        <h2 id="collection-title">또 다른 머무름</h2>
-        <p class="section-intro">공간로드가 소개하는, 저마다의 취향을 담은 공간.</p>
-        <div id="collection-list" class="branch-grid"></div>
-      </section>
-    </div>
+    <section class="collection" id="collection" aria-labelledby="collection-title">
+      <h2 id="collection-title">또 다른 머무름</h2>
+      <p class="section-intro">공간로드가 소개하는, 저마다의 취향을 담은 공간.</p>
+      <div id="collection-list" class="branch-grid"></div>
+    </section>
   </main>
   <footer class="footer"><div class="wordmark"><img src="assets/logo.png" alt="EXTAY" width="2088" height="296"></div><small>© EXTAY. All rights reserved.</small></footer>
 </div>

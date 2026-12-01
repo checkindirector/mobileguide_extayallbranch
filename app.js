@@ -63,36 +63,33 @@
     action.append(arrow);
   }
 
-  function stayCard(b, featured = false) {
+  function stayCard(b, titleTag) {
     const upcoming = b.status === "coming-soon";
     const card = make("article", "branch");
-    card.id = featured ? `featured-${b.id}` : `stay-${b.id}`;
-    if (featured) card.classList.add("branch-feature");
+    card.id = `stay-${b.id}`;
     if (upcoming) card.classList.add("branch-upcoming");
 
     const main = make("div", "branch-main");
-    const imagePath = featured ? b.featureImage : b.image;
     let image;
-    if (imagePath) {
+    if (b.image) {
       image = make("img", "branch-image");
-      image.alt = (featured ? b.featureImageAlt : b.imageAlt) || b.name;
-      image.loading = featured ? "eager" : "lazy";
-      if (featured) image.fetchPriority = "high";
+      image.alt = b.imageAlt || b.name;
+      image.loading = "lazy";
       image.decoding = "async";
-      image.src = imagePath;
+      image.src = b.image;
     } else {
       image = make("span", "branch-image monogram", b.monogram || "EXTAY");
       image.setAttribute("aria-hidden", "true");
     }
     const caption = make("div", "branch-caption");
-    caption.append(make("span", "branch-region", b.region), make(featured ? "h2" : "h3", "", b.name));
+    caption.append(make("span", "branch-region", b.region), make(titleTag, "branch-title", b.name));
     if (upcoming) {
       const opening = make("p", "opening-date");
       const month = make("time", "", b.openingLabel);
       month.dateTime = b.openingMonth;
       opening.append(month, " 오픈 예정");
       caption.append(opening);
-    } else if (b.description && !featured) {
+    } else if (b.description) {
       caption.append(make("p", "branch-description", b.description));
     }
     main.append(image, caption);
@@ -123,22 +120,53 @@
   }
 
   const lead = branches.find(branch => branch.featureImage && branch.status !== "coming-soon");
-  if (lead) featuredStay.append(stayCard(lead, true));
-  const cards = new Map();
+  if (lead) {
+    const image = featuredStay.querySelector("img");
+    image.alt = lead.featureImageAlt || lead.name;
+    image.src = lead.featureImage;
+    featuredStay.querySelector(".featured-name").textContent = lead.name;
+    featuredStay.hidden = false;
+  }
+
+  const cityLinks = document.querySelector(".city-links");
+  const map = document.getElementById("location-map");
+  const mapToggle = document.querySelector(".location-toggle");
+  const cityIds = new Map([["서울", "seoul"], ["부산", "busan"]]);
+  const cityGrids = new Map();
   for (const branch of branches) {
-    const card = stayCard(branch);
-    (branch.group === "collection" ? collectionList : list).append(card);
-    cards.set(branch.id, card);
+    if (branch.group === "collection") {
+      collectionList.append(stayCard(branch, "h3"));
+      continue;
+    }
+    const city = branch.region.split(" · ")[0];
+    if (!cityGrids.has(city)) {
+      const section = make("section", "city-stays");
+      section.id = cityIds.get(city) || `stays-${city}`;
+      section.tabIndex = -1;
+      const heading = make("h3", "city-title", city);
+      heading.id = `${section.id}-title`;
+      section.setAttribute("aria-labelledby", heading.id);
+      const grid = make("div", "branch-grid");
+      cityGrids.set(city, grid);
+      section.append(heading, grid);
+      list.append(section);
+
+      const cityLink = make("a", "city-link", city);
+      cityLink.href = `#${section.id}`;
+      cityLinks.append(cityLink);
+    }
+    cityGrids.get(city).append(stayCard(branch, "h4"));
   }
   if (!list.children.length) list.append(make("p", "empty-message", "지점 안내를 준비하고 있습니다."));
 
-  if (cards.size) {
-    window.initExtayLocationMap?.(branches, visible => {
-      for (const [id, card] of cards) card.hidden = !visible.has(id);
-      for (const grid of [list, collectionList]) {
-        grid.closest("section").hidden = !grid.querySelector(".branch:not([hidden])");
-      }
-    });
+  cityLinks.closest(".location-tools").hidden = !cityGrids.size;
+  for (const pin of map.querySelectorAll(".map-city")) {
+    pin.hidden = !cityGrids.has(pin.textContent);
   }
+  mapToggle.hidden = !map.querySelector(".map-city:not([hidden])");
+  mapToggle.addEventListener("click", () => {
+    map.hidden = !map.hidden;
+    mapToggle.setAttribute("aria-expanded", String(!map.hidden));
+  });
 
 })();
