@@ -169,7 +169,7 @@
 
   const initialHash = window.location.hash;
   const destination = initialHash && document.getElementById(initialHash.slice(1));
-  if (destination && list.contains(destination)) {
+  if (destination && (list.contains(destination) || destination === collectionList.parentElement)) {
     window.addEventListener("load", () => {
       if (window.location.hash === initialHash) destination.scrollIntoView();
     }, {once: true});

@@ -94,7 +94,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 .stays, .collection { padding-inline: var(--gutter); }
 .stays { margin-top: 25px; }
-#stays, .city-stays { scroll-margin-top: 15px; }
+#stays, .city-stays, .collection { scroll-margin-top: 15px; }
 
 .featured { margin: 0; }
 
@@ -204,12 +204,12 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 
 .seoul-map-label.label-left { right: 85%; }
-.seoul-map-label.label-right { left: 81%; }
+.seoul-map-label:is(.label-upper-right, .label-lower-right) { left: 81%; }
 .label-bulgwang { top: 30.87%; }
 .label-yeonnam { top: 55.65%; }
-.label-cheongnyangni { top: 36.96%; }
-.label-haebangchon { top: 72.61%; }
-.label-downtown { top: 6.52%; left: 53.1%; transform: translate(-50%, -50%); }
+.label-upper-right { top: 36.96%; }
+.label-lower-right { top: 72.61%; }
+.label-top { top: 6.52%; left: 53.1%; transform: translate(-50%, -50%); }
 
 .map-point {
   position: absolute;
