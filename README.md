@@ -10,7 +10,7 @@
 - 전포와 청량리는 운영 중이며, 불광은 2026년 12월 오픈 예정으로 표시합니다. 전포에는 공식 가이드의 객실 사진과 에어비앤비 링크를 사용합니다.
 - 설명은 제공된 안내와 공개 사진에서 확인할 수 있는 공간 특징을 요약했습니다. 요금, 객실 수, 운영 상태 등 미확인 정보는 추가하지 않았습니다.
 - 기존 사진은 사용자 프로젝트 자료·공식 가이드·사용자 제공 아고다 페이지, 추가 7개 사진은 https://spaceroad.co.kr/project 의 해당 프로젝트 대표 이미지입니다.
-- 공유 이미지는 크림 베이지 바탕에 EXTAY 로고와 ‘익스테이 지점 안내’를 넣었습니다. 1200 × 630 PNG인 assets/extay-share-magazine.png를 OG/Twitter에 연결합니다.
+- 상단·하단과 숙소 사진이 없는 카드에는 공식 EXTAY 로고를 사용합니다. 브라우저 탭 아이콘은 로고의 첫 글자로 만들었습니다. 공유 이미지는 크림베이지 바탕에 같은 로고와 ‘익스테이 지점 안내’를 넣은 1200 × 630 PNG이며, assets/extay-share-magazine.png를 OG/Twitter에 연결합니다.
 - Apple SD Gothic Neo를 우선 사용하며, 설치되지 않은 기기에는 자체 호스팅한 Pretendard Variable 1.3.9를 표시합니다. 원본과 SIL OFL은 https://github.com/orioncactus/pretendard 에서 가져왔으며 라이선스는 assets/fonts/LICENSE.txt에 보관합니다.
 
 ## 관리

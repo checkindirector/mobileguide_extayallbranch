@@ -78,7 +78,8 @@
       image.decoding = "async";
       image.src = b.image;
     } else {
-      image = make("span", "branch-image monogram", b.monogram || "EXTAY");
+      image = make("span", "branch-image monogram", b.monogram);
+      if (!b.monogram) image.classList.add("monogram-brand");
       image.setAttribute("aria-hidden", "true");
     }
     const caption = make("div", "branch-caption");

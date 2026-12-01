@@ -65,16 +65,12 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 
 .wordmark {
-  width: 90px;
-  aspect-ratio: 1545 / 296;
-  overflow: hidden;
+  width: 104px;
 }
 
 .wordmark img {
-  width: 135.146%;
-  max-width: none;
+  width: 100%;
   height: auto;
-  clip-path: polygon(0 0, 74% 0, 74% 58%, 70% 58%, 70% 100%, 0 100%);
 }
 
 .profile { padding: clamp(24px, 7vw, 42px) var(--gutter) 23px; }
@@ -315,6 +311,13 @@ a, button { -webkit-tap-highlight-color: transparent; }
   letter-spacing: .07em;
 }
 
+.monogram-brand::before {
+  content: "";
+  width: min(62%, 104px);
+  aspect-ratio: 1430 / 419;
+  background: url("assets/logo.png?v=20261020") center / contain no-repeat;
+}
+
 .branch-caption { padding-top: 10px; min-width: 0; }
 
 .branch-region {
@@ -423,7 +426,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   border-top: 1px solid var(--line);
 }
 
-.footer .wordmark { width: 66px; opacity: .75; }
+.footer .wordmark { width: 78px; }
 .footer small { color: var(--muted); font-size: 11px; }
 
 .booking-open { overflow: hidden; }
