@@ -45,5 +45,5 @@ group: collection은 ‘또 다른 머무름’에 표시됩니다. status: comi
 Vercel checkin-director/mobileguide-extayallbranch의 GitHub main 연동으로 정적 배포합니다.
 
 - 저장소: https://github.com/checkindirector/mobileguide_extayallbranch
-- 공개 페이지: https://mobileguide-extayallbranch.vercel.app/
+- 공개 페이지: https://extayallbranch-guide.vercel.app/
 - 레이아웃 참고: https://litt.ly/loop.seoul
