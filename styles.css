@@ -177,7 +177,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   background: var(--brick);
 }
 
-.map-point span, .map-river {
+.map-point span {
   position: absolute;
   border-radius: 2px;
   padding: 2px 4px;
@@ -198,14 +198,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .map-haebangchon span { top: 11px; left: 50%; transform: translateX(-50%); }
 .map-downtown span { bottom: 17px; left: 50%; transform: translateX(-76%); }
 .map-cheongnyangni span { left: 12px; top: 50%; transform: translateY(-50%); }
-
-.map-river {
-  left: 68.5%;
-  top: 66%;
-  transform: translateX(-50%);
-  color: #435e60;
-  font-size: 11px;
-}
 
 .map-jeonpo { left: 52.26%; top: 55.57%; width: 12px; height: 12px; }
 .map-busan-station { left: 49.07%; top: 66.54%; }
