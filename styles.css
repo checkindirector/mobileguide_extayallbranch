@@ -189,11 +189,13 @@ a, button { -webkit-tap-highlight-color: transparent; }
   white-space: nowrap;
 }
 
+.map-bulgwang { left: 44.47%; top: 32.56%; }
 .map-yeonnam { left: 42.25%; top: 50.88%; }
 .map-haebangchon { left: 51.76%; top: 58.68%; }
 .map-downtown { left: 53.52%; top: 49.64%; }
 .map-cheongnyangni { left: 59.4%; top: 43.58%; }
 
+.map-bulgwang span { bottom: 16px; left: 50%; transform: translateX(-50%); }
 .map-yeonnam span { right: 12px; top: 50%; transform: translateY(-50%); }
 .map-haebangchon span { top: 11px; left: 50%; transform: translateX(-50%); }
 .map-downtown span { bottom: 17px; left: 50%; transform: translateX(-76%); }
