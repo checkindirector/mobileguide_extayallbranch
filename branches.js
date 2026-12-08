@@ -157,6 +157,15 @@ window.EXTAY_BRANCHES = [
     "branchUrl": "https://extaybulgwang-guide.vercel.app/"
   },
   {
+    "id": "shindang",
+    "visible": true,
+    "name": "익스테이 신당",
+    "region": "서울 · 신당",
+    "status": "coming-soon",
+    "openingMonth": "2027-03",
+    "openingLabel": "2027년 3월"
+  },
+  {
     "id": "mellow",
     "visible": true,
     "name": "스테이멜로우 제기",
