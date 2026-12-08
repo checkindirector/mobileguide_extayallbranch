@@ -348,7 +348,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 
 .branch-actions {
+  /* Keep booking buttons aligned even when a stay has no homepage link. */
+  --homepage-height: 44px;
   display: grid;
+  grid-template-rows: auto minmax(var(--homepage-height), auto);
   gap: 6px;
   margin-top: auto;
   padding-top: 11px;
@@ -379,7 +382,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .action.primary:hover { background: var(--charcoal); }
 .action.secondary {
   border-color: #aaa49b;
-  min-height: 44px;
+  min-height: var(--homepage-height);
   padding-inline: 5px;
   gap: 4px;
   font-size: 13px;
