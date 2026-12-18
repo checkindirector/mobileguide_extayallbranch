@@ -43,7 +43,7 @@ branches.js의 배열 순서대로 표시됩니다. id, name, region, descriptio
 
 해방촌은 사용자가 제공한 에어비앤비 숙소 링크를 연결했습니다. 스테이나루 제기는 정확한 예약 페이지를 특정하지 못했습니다. 사용자 지시에 따라 확인된 링크만 배포하며, 스테이나루에는 임의의 검색 결과나 타지역 동명 숙소를 연결하지 않습니다. 어나더하우스는 아고다 목록에서 이름이 검색되지만 직접 상세 주소를 확보하지 못해 추가하지 않았습니다.
 
-청량리는 운영 중이며 공식 지점 홈페이지는 준비 화면을 제공하고 있습니다. 예약 페이지가 확인되면 bookingLinks에 추가합니다.
+청량리는 운영 중이며 [청량리점 공식 가이드](https://extaycheongnyangni-guide.vercel.app/)를 지점 홈페이지로 연결합니다.
 
 group: collection은 ‘또 다른 머무름’에 표시됩니다. status: coming-soon은 익스테이 카드 목록에 COMING SOON과 openingLabel을 표시합니다. openingMonth는 YYYY-MM 형식이며 예약 링크는 표시하지 않습니다. visible: false는 숨김 처리합니다. 실제 확인된 공간만 추가하세요.
 

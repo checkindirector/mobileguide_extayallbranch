@@ -84,8 +84,8 @@ window.EXTAY_BRANCHES = [
     "visible": true,
     "name": "익스테이 청량리",
     "region": "서울 · 청량리",
-    "description": "운영 중 · 홈페이지 준비 중",
-    "branchUrl": "https://extay-cheongnyangni.vercel.app/"
+    "description": "운영 중",
+    "branchUrl": "https://extaycheongnyangni-guide.vercel.app/"
   },
   {
     "id": "yeonnam",
